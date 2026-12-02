@@ -25,7 +25,9 @@ public class DoublyLinkedList implements IntegerList{
             head = newNode;
         }
         else{
-            newNode.prev = getNodeAt(size-1);
+            Node last = getNodeAt(size - 1);
+            last.next = newNode;
+            newNode.prev = last;
         }
         size++;
     }
@@ -35,13 +37,19 @@ public class DoublyLinkedList implements IntegerList{
             throw new IndexOutOfBoundsException(index + " is not a valid index");
         }
         Node newNode = new Node(val);
-        if(index==0){
+
+        if (index == 0) {
             newNode.next = head;
             head = newNode;
-        }
-        else{
-            newNode.prev = getNodeAt(index);
-            newNode.next = getNodeAt(index);
+        } else {
+            Node before = getNodeAt(index - 1);
+            Node after = before.next;
+            newNode.prev = before;
+            newNode.next = after;
+            before.next = newNode;
+            if (after != null) {
+                after.prev = newNode;
+            }
         }
         size++;
     }
